@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Our Timeline 💕</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lato:wght@300;400&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="bg-photo" style="background-image: url('photos/bg.JPG');"></div>
+    <div class="overlay" style="background: rgba(0,0,0,0.75);"></div>
+
+    <div class="page-wrapper">
+
+        <a href="home.html" class="back-btn">← Back</a>
+        <p class="eyebrow">🗓️ Our Story in Numbers</p>
+        <h1 class="script-title">We've been us<br>since April 25, 2026 💕</h1>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-num" id="statMonths">0</span>
+                <span class="stat-label">Months</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-num" id="statWeeks">0</span>
+                <span class="stat-label">Weeks</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-num" id="statDays">0</span>
+                <span class="stat-label">Days</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-num" id="statHours">0</span>
+                <span class="stat-label">Hours</span>
+            </div>
+        </div>
+
+        <div class="milestone-list">
+            <p class="milestone-title">💫 Milestones</p>
+            <div class="milestone-item" id="m1month">🎉 1 Month — <span></span></div>
+            <div class="milestone-item" id="m100days">💯 100 Days — <span></span></div>
+            <div class="milestone-item" id="m6month">🌸 6 Months — <span></span></div>
+            <div class="milestone-item" id="m1year">🎊 1 Year — <span></span></div>
+        </div>
+
+        <a href="memories.html" class="main-btn">See our memories 📸</a>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        const start = new Date('2026-04-25');
+        const now = new Date();
+        const diffMs = now - start;
+        const totalDays = Math.floor(diffMs / 86400000);
+        const totalWeeks = Math.floor(totalDays / 7);
+        const totalHours = Math.floor(diffMs / 3600000);
+        let months = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth());
+        if (now.getDate() < start.getDate()) months--;
+        if (months < 0) months = 0;
+
+        document.getElementById('statMonths').textContent = months;
+        document.getElementById('statWeeks').textContent = totalWeeks.toLocaleString();
+        document.getElementById('statDays').textContent = totalDays.toLocaleString();
+        document.getElementById('statHours').textContent = totalHours.toLocaleString();
+
+        function milestoneDate(daysFromStart) {
+            const d = new Date(start); d.setDate(d.getDate() + daysFromStart);
+            return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+        }
+        document.getElementById('m1month').querySelector('span').textContent = milestoneDate(30);
+        document.getElementById('m100days').querySelector('span').textContent = milestoneDate(100);
+        document.getElementById('m6month').querySelector('span').textContent = milestoneDate(183);
+        document.getElementById('m1year').querySelector('span').textContent = milestoneDate(365);
+    </script>
+</body>
+
+</html>

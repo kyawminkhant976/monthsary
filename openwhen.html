@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Open When 💌</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lato:wght@300;400&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="bg-photo" style="background-image: url('photos/bg.JPG');"></div>
+    <div class="overlay" style="background:rgba(0,0,0,0.80);"></div>
+
+    <div class="page-wrapper" style="justify-content:flex-start; padding-top:40px;">
+        <a href="home.html" class="back-btn">← Back</a>
+        <p class="eyebrow">💌 Letters from my heart</p>
+        <h1 class="script-title" style="margin-bottom:6px;">Open When...</h1>
+        <p class="hint-text" style="margin-bottom:24px;">Tap the one that fits how you feel right now 🥺</p>
+
+        <div class="envelope-list">
+
+            <div class="envelope-item" onclick="openLetter('miss')">
+                <span class="envelope-icon">🥺</span>
+                <div class="envelope-info">
+                    <p class="envelope-title">Open when you miss me</p>
+                    <p class="envelope-sub">For when I feel far away</p>
+                </div>
+                <span class="envelope-arrow">›</span>
+            </div>
+
+            <div class="envelope-item" onclick="openLetter('sad')">
+                <span class="envelope-icon">😢</span>
+                <div class="envelope-info">
+                    <p class="envelope-title">Open when you're sad</p>
+                    <p class="envelope-sub">I wrote this just for those days</p>
+                </div>
+                <span class="envelope-arrow">›</span>
+            </div>
+
+            <div class="envelope-item" onclick="openLetter('smile')">
+                <span class="envelope-icon">😊</span>
+                <div class="envelope-info">
+                    <p class="envelope-title">Open when you need a smile</p>
+                    <p class="envelope-sub">Something to make you laugh</p>
+                </div>
+                <span class="envelope-arrow">›</span>
+            </div>
+
+            <div class="envelope-item" onclick="openLetter('mad')">
+                <span class="envelope-icon">😤</span>
+                <div class="envelope-info">
+                    <p class="envelope-title">Open when you're mad at me</p>
+                    <p class="envelope-sub">Please read this 🥺</p>
+                </div>
+                <span class="envelope-arrow">›</span>
+            </div>
+
+            <div class="envelope-item" onclick="openLetter('loved')">
+                <span class="envelope-icon">💕</span>
+                <div class="envelope-info">
+                    <p class="envelope-title">Open when you feel loved</p>
+                    <p class="envelope-sub">To make it even better</p>
+                </div>
+                <span class="envelope-arrow">›</span>
+            </div>
+
+            <div class="envelope-item" onclick="openLetter('sleep')">
+                <span class="envelope-icon">🌙</span>
+                <div class="envelope-info">
+                    <p class="envelope-title">Open when you can't sleep</p>
+                    <p class="envelope-sub">I'll be your lullaby</p>
+                </div>
+                <span class="envelope-arrow">›</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Letter modal -->
+    <div class="ow-modal" id="owModal">
+        <div class="ow-sheet">
+            <button class="ow-close" onclick="closeLetter()">✕</button>
+            <p class="ow-label" id="owLabel"></p>
+            <h2 class="ow-title" id="owTitle"></h2>
+            <div class="ow-body" id="owBody"></div>
+            <p class="letter-signature" id="owSig">Bby's Kokoe 💕</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        const letters = {
+            miss: {
+                label: '🥺 When you miss me',
+                title: 'Hey, I miss you too',
+                body: "I want you to know that no matter how far or how long, you are always on my mind. Every song I hear, every quiet moment \u2014 you\u2019re there.\n\nMissing you means I love you. And I do, so much.\n\nClose your eyes for a second. I\u2019m right there with you. Always. 💕"
+            },
+            sad: {
+                label: '😢 When you\u2019re sad',
+                title: 'It\u2019s okay to not be okay',
+                body: "I wish I could be there right now to hold you. But since I can\u2019t, I want you to know this:\n\nYour feelings are valid. Every single one. You don\u2019t have to be strong all the time \u2014 not with me.\n\nCry if you need to. Rest if you need to. I\u2019ll be here when you\u2019re ready. I\u2019m not going anywhere. 🌸"
+            },
+            smile: {
+                label: '😊 When you need a smile',
+                title: 'Here, this is for you 😄',
+                body: "Remember that time you made me laugh so hard I couldn\u2019t breathe? Yeah. That\u2019s my favourite version of us.\n\nYou have the most beautiful smile in the entire world and I\u2019m not exaggerating even a little bit.\n\nSmile right now. Go on. There it is. That\u2019s the one I think about every day. 💗"
+            },
+            mad: {
+                label: '😤 When you\u2019re mad at me',
+                title: 'I\u2019m sorry, please read this',
+                body: "First \u2014 your feelings are completely valid and I\u2019m not dismissing them at all.\n\nSecond \u2014 I\u2019m sorry. Even if I don\u2019t always say it perfectly, I never want to hurt you.\n\nI love you more than I love being right. I love you more than any argument. Please know that no matter what, I always want to fix things with you. You mean too much to me.\n\nCan we talk? 🥺💕"
+            },
+            loved: {
+                label: '💕 When you feel loved',
+                title: 'You deserve all of this',
+                body: "Hold on to this feeling. This is how I want you to feel every single day.\n\nYou are so deeply loved \u2014 not just by me, but by everyone who gets to know you. You deserve every good thing.\n\nThank you for letting me love you. It\u2019s genuinely my favourite thing to do. 💞"
+            },
+            sleep: {
+                label: '🌙 When you can\u2019t sleep',
+                title: 'Hey, I\u2019m here',
+                body: "Okay, put your phone down after this.\n\nTake a slow deep breath. In... and out.\n\nThink about something good \u2014 something that made you smile this week. I hope it\u2019s a memory of us.\n\nYou are safe. You are loved. Tomorrow will be okay. And I\u2019ll still be yours when you wake up.\n\nGoodnight my love. Sweet dreams. 🌙💕"
+            }
+        };
+
+        function openLetter(key) {
+            const letter = letters[key];
+            document.getElementById('owLabel').textContent = letter.label;
+            document.getElementById('owTitle').textContent = letter.title;
+            document.getElementById('owBody').innerHTML = letter.body.split('\n').map(function (p) {
+                return p ? '<p>' + p + '</p>' : '<br>';
+            }).join('');
+            document.getElementById('owModal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLetter() {
+            document.getElementById('owModal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+    </script>
+</body>
+
+</html>

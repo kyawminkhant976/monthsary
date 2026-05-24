@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>For You 💕</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lato:wght@300;400&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="bg-photo" style="background-image: url('photos/bg.JPG');"></div>
+    <div class="overlay"></div>
+
+    <div class="page-wrapper" id="passcode-page">
+
+        <p class="eyebrow">🔐 Private Access</p>
+        <h1 class="script-title">This was made<br>just for you 💕</h1>
+        <p class="hint-text">Enter our special date to unlock</p>
+        <p class="hint-sub">Hint: the day we became official 🥰</p>
+
+        <div class="keypad-box">
+            <div class="date-display" id="dateDisplay">__ / __ / ____</div>
+
+            <div class="keypad-grid">
+                <button class="key-btn" onclick="pressKey('1')">1</button>
+                <button class="key-btn" onclick="pressKey('2')">2</button>
+                <button class="key-btn" onclick="pressKey('3')">3</button>
+                <button class="key-btn" onclick="pressKey('4')">4</button>
+                <button class="key-btn" onclick="pressKey('5')">5</button>
+                <button class="key-btn" onclick="pressKey('6')">6</button>
+                <button class="key-btn" onclick="pressKey('7')">7</button>
+                <button class="key-btn" onclick="pressKey('8')">8</button>
+                <button class="key-btn" onclick="pressKey('9')">9</button>
+                <button class="key-btn key-del" onclick="deleteKey()">⌫</button>
+                <button class="key-btn" onclick="pressKey('0')">0</button>
+                <button class="key-btn key-enter" onclick="checkPasscode()">✓</button>
+            </div>
+
+            <p class="keypad-format">Format: DD / MM / YYYY</p>
+        </div>
+
+        <div class="wrong-msg" id="wrongMsg">❌ That's not right, try again my love 🥺</div>
+        <div class="shake-hearts" id="shakeHearts"></div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

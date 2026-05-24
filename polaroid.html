@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Our Polaroids 📸</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Caveat:wght@400;600&family=Lato:wght@300;400&display=swap"
+        rel="stylesheet">
+</head>
+
+<body style="background:#0a0a0a;">
+
+    <div class="bg-photo" style="background-image: url('photos/bg.JPG');"></div>
+    <div class="overlay" style="background:rgba(0,0,0,0.78);"></div>
+
+    <div class="page-wrapper" style="justify-content:flex-start; padding-top:40px;">
+        <a href="home.html" class="back-btn">← Back</a>
+        <p class="eyebrow" style="color:#ff8fab;">📸 Our Polaroids</p>
+        <h1 class="script-title" style="color:#fff; margin-bottom:6px;">Moments I never<br>want to forget 💕</h1>
+        <p class="hint-text" style="margin-bottom:28px;">Tap any photo to see it bigger 🥰</p>
+
+        <div class="polaroid-stack">
+
+            <div class="polaroid" style="--rot: -3deg;"
+                onclick="openLightbox('photos/memory1.jpg','Our first date 🥰')">
+                <img src="photos/memory1.jpg" alt="Memory 1">
+                <p class="polaroid-caption">Our first date 🥰</p>
+            </div>
+
+            <div class="polaroid" style="--rot: 2deg;" onclick="openLightbox('photos/memory2.jpg','The best day 💕')">
+                <img src="photos/memory2.jpg" alt="Memory 2">
+                <p class="polaroid-caption">The best day 💕</p>
+            </div>
+
+            <div class="polaroid" style="--rot: -2deg;"
+                onclick="openLightbox('photos/memory09.jpg','I love this one 🌸')">
+                <img src="photos/memory09.jpg" alt="Memory 3">
+                <p class="polaroid-caption">I love this one 🌸</p>
+            </div>
+
+            <div class="polaroid" style="--rot: 3deg;" onclick="openLightbox('photos/memory3.jpg','Us forever 💞')">
+                <img src="photos/memory3.jpg" alt="Memory 4">
+                <p class="polaroid-caption">Us forever 💞</p>
+            </div>
+
+            <div class="polaroid" style="--rot: -1deg;"
+                onclick="openLightbox('photos/memory10.jpg','My favourite smile 😍')">
+                <img src="photos/memory10.jpg" alt="Memory 5">
+                <p class="polaroid-caption">My favourite smile 😍</p>
+            </div>
+
+            <div class="polaroid" style="--rot: 2deg;" onclick="openLightbox('photos/memory11.JPG','Your Baby 👶🏻😝')">
+                <img src="photos/memory11.JPG" alt="Memory 6">
+                <p class="polaroid-caption">Your Baby 👶🏻😝</p>
+            </div>
+
+            <div class="polaroid" style="--rot: -2deg;"
+                onclick="openLightbox('photos/memory12.jpg','Just wanna hold you like this forever 💞')">
+                <img src="photos/memory12.jpg" alt="Memory 7">
+                <p class="polaroid-caption">Just wanna hold you like this forever 💞</p>
+            </div>
+
+            <div class="polaroid" style="--rot: 1deg;"
+                onclick="openLightbox('photos/memory13.JPG','Still remember this kiss 😘')">
+                <img src="photos/memory13.JPG" alt="Memory 8">
+                <p class="polaroid-caption">Still remember this kiss 😘</p>
+            </div>
+
+        </div>
+
+        <a href="home.html" class="main-btn" style="margin: 28px 0;">Back home 🏠</a>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+        <img id="lightboxImg" src="" alt="">
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

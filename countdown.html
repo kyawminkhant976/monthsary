@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Countdown 💕</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lato:wght@300;400&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="bg-photo" style="background-image: url('photos/bg.JPG');"></div>
+    <div class="overlay"></div>
+
+    <div class="page-wrapper">
+        <a href="home.html" class="back-btn">← Back</a>
+        <p class="eyebrow">⏳ Counting every second</p>
+        <h1 class="script-title">Until our next<br>Monthsary 💕</h1>
+
+        <div class="countdown-grid">
+            <div class="countdown-card">
+                <span class="countdown-num" id="cdDays">0</span>
+                <span class="countdown-label">Days</span>
+            </div>
+            <div class="countdown-card">
+                <span class="countdown-num" id="cdHours">0</span>
+                <span class="countdown-label">Hours</span>
+            </div>
+            <div class="countdown-card">
+                <span class="countdown-num" id="cdMins">0</span>
+                <span class="countdown-label">Minutes</span>
+            </div>
+            <div class="countdown-card">
+                <span class="countdown-num" id="cdSecs">0</span>
+                <span class="countdown-label">Seconds</span>
+            </div>
+        </div>
+
+        <div class="countdown-msg" id="cdMsg"></div>
+
+        <div class="next-info">
+            <p style="font-size:13px; color:rgba(255,255,255,0.5); margin-bottom:4px;">Next monthsary</p>
+            <p class="script-sub" id="nextDate" style="margin:0;">—</p>
+        </div>
+
+        <a href="home.html" class="main-btn" style="margin-top:24px;">Back home 🏠</a>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        const start = new Date('2026-04-25');
+
+        function getNextMonthsary() {
+            const now = new Date();
+            // next 25th
+            let next = new Date(now.getFullYear(), now.getMonth(), 25);
+            if (now.getDate() >= 25) {
+                next = new Date(now.getFullYear(), now.getMonth() + 1, 25);
+            }
+            return next;
+        }
+
+        function updateCountdown() {
+            const now = new Date();
+            const next = getNextMonthsary();
+            const diff = next - now;
+
+            if (diff <= 0) {
+                document.getElementById('cdMsg').textContent = '🎉 Happy Monthsary My Love! 💕';
+                document.getElementById('cdDays').textContent = '0';
+                document.getElementById('cdHours').textContent = '0';
+                document.getElementById('cdMins').textContent = '0';
+                document.getElementById('cdSecs').textContent = '0';
+                return;
+            }
+
+            const days = Math.floor(diff / 86400000);
+            const hours = Math.floor((diff % 86400000) / 3600000);
+            const mins = Math.floor((diff % 3600000) / 60000);
+            const secs = Math.floor((diff % 60000) / 1000);
+
+            document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+            document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+            document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+
+            const opts = { month: 'long', day: 'numeric', year: 'numeric' };
+            document.getElementById('nextDate').textContent = next.toLocaleDateString('en-US', opts);
+
+            // sweet message based on how close
+            const msg = document.getElementById('cdMsg');
+            if (days === 0) msg.textContent = '🥰 It\'s almost time!';
+            else if (days <= 3) msg.textContent = '💕 So close, I can\'t wait!';
+            else if (days <= 7) msg.textContent = '🌸 Just a little longer my love';
+            else msg.textContent = '💞 Every second with you counts';
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+
+</html>

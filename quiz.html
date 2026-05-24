@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Love Quiz 💕</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lato:wght@300;400&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="bg-photo" style="background-image: url('photos/bg.JPG');"></div>
+    <div class="overlay" style="background:rgba(0,0,0,0.78);"></div>
+
+    <div class="page-wrapper" style="justify-content:flex-start; padding-top:40px;" id="quizWrapper">
+        <a href="home.html" class="back-btn">← Back</a>
+
+        <!-- START SCREEN -->
+        <div id="quizStart">
+            <p class="eyebrow">💕 How well do you know me?</p>
+            <h1 class="script-title">The Love Quiz</h1>
+            <p class="hint-text" style="margin:12px 0 28px;">10 questions about us 🥰<br>Let's see how much you know!
+            </p>
+            <button class="main-btn" onclick="startQuiz()">Start the quiz 💖</button>
+        </div>
+
+        <!-- QUESTION SCREEN -->
+        <div id="quizQuestion" style="display:none; width:100%;">
+            <div class="quiz-progress">
+                <div class="quiz-bar">
+                    <div class="quiz-fill" id="quizFill"></div>
+                </div>
+                <p class="quiz-count" id="quizCount">1 / 10</p>
+            </div>
+            <div class="quiz-card">
+                <p class="quiz-q" id="quizQ"></p>
+                <div class="quiz-options" id="quizOptions"></div>
+            </div>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="quizResult" style="display:none; text-align:center; width:100%;">
+            <p class="eyebrow">Quiz Complete! 🎉</p>
+            <h1 class="script-title" id="resultTitle"></h1>
+            <div class="score-circle">
+                <span class="score-num" id="resultScore"></span>
+                <span class="score-total">/ 10</span>
+            </div>
+            <p class="result-msg" id="resultMsg"></p>
+            <button class="main-btn" onclick="restartQuiz()" style="margin-top:20px;">Try again 🔄</button>
+            <a href="home.html" class="back-btn" style="margin-top:12px; display:inline-block;">Back home 🏠</a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // ✏️ REPLACE THESE WITH YOUR OWN QUESTIONS & ANSWERS
+        // correct: index of the correct answer (0 = first option)
+        const questions = [
+            {
+                q: "What's Kokoe's favourite color ?",
+                options: ["White", "Violet", "Yellow", "Black"],
+                correct: 2
+            },
+            {
+                q: "What's Kokoe's most used emoji lately ?",
+                options: ["🥹", "😘", "☹️", "🤭"],
+                correct: 2
+            },
+            {
+                q: "How long do I take to reply sometimes ?",
+                options: ["Suddenly", "One minute", "two minutes", "ten minutes"],
+                correct: 1
+            },
+            {
+                q: "What do Kokoe do when bby ignore me?",
+                options: ["Kokoe also ignore", "Camly Wait", "Overthink", "Send hella messages"],
+                correct: 3
+            },
+            {
+                q: "If we argue, Kokoe usually:",
+                options: ["Apologize First", "Stay silent but Angry", "Say I'm Fine (but I'm not fine)", "Ignore Bby"],
+                correct: 0
+            },
+            {
+                q: "What time do I usually wake up?",
+                options: ["6am", "8am", "9am", "10am"],
+                correct: 1
+            },
+            {
+                q: "What's Kokoe love language ?",
+                options: ["Gifts", "Attention 24/7", "Asking kiss and giving kiss", "Just watching you silently"],
+                correct: 2
+            },
+            {
+                q: "Kokoe's Patience Level?",
+                options: ["High", "Medium", "Low", "Normal"],
+                correct: 0
+            },
+            {
+                q: "Why do you love me?",
+                options: ["I am cute", "I am funny", "I am special", "Kokoe's Smile"],
+                correct: 3
+            },
+            {
+                q: "If Kokoe stop texting Bby, It's mean :",
+                options: ["Kokoe is Busy", "Kokoe Forgot", "Kokoe waiting For bby", "Kokoe just ignoring bby"],
+                correct: 0
+            }
+        ];
+
+        let current = 0;
+        let score = 0;
+        let answered = false;
+
+        function startQuiz() {
+            current = 0;
+            score = 0;
+            answered = false;
+            document.getElementById('quizStart').style.display = 'none';
+            document.getElementById('quizResult').style.display = 'none';
+            document.getElementById('quizQuestion').style.display = 'block';
+            showQuestion();
+        }
+
+        function showQuestion() {
+            answered = false;
+            const q = questions[current];
+            const pct = ((current) / questions.length) * 100;
+
+            document.getElementById('quizFill').style.width = pct + '%';
+            document.getElementById('quizCount').textContent = (current + 1) + ' / ' + questions.length;
+            document.getElementById('quizQ').textContent = q.q;
+
+            const opts = document.getElementById('quizOptions');
+            opts.innerHTML = '';
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-opt-btn';
+                btn.textContent = opt;
+                btn.onclick = () => selectAnswer(i, btn);
+                opts.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(index, btn) {
+            if (answered) return;
+            answered = true;
+            const correct = questions[current].correct;
+            const allBtns = document.querySelectorAll('.quiz-opt-btn');
+
+            allBtns.forEach((b, i) => {
+                b.disabled = true;
+                if (i === correct) b.classList.add('correct');
+                else if (i === index && index !== correct) b.classList.add('wrong');
+            });
+
+            if (index === correct) score++;
+
+            setTimeout(() => {
+                current++;
+                if (current < questions.length) showQuestion();
+                else showResult();
+            }, 1000);
+        }
+
+        function showResult() {
+            document.getElementById('quizQuestion').style.display = 'none';
+            document.getElementById('quizResult').style.display = 'block';
+            document.getElementById('resultScore').textContent = score;
+
+            let title, msg;
+
+            if (score <= 5) {
+                title = 'You know me… slightly dangerous 😏';
+                msg = 'Hmm… I might need to re-evaluate this relationship 😂';
+            }
+            else if (score <= 8) {
+                title = 'Certified girlfriend material 💍';
+                msg = 'Okay okay… you actually pay attention. I see you 👀💖';
+            }
+            else {
+                title = 'Suspicious… you stalking me? 👀';
+                msg = 'Nahhh there is no way you got almost everything right 😭❤️';
+            }
+
+            document.getElementById('resultTitle').textContent = title;
+            document.getElementById('resultMsg').textContent = msg;
+            document.getElementById('quizFill').style.width = '100%';
+        }
+        function restartQuiz() {
+            document.getElementById('quizResult').style.display = 'none';
+            document.getElementById('quizQuestion').style.display = 'block';
+            startQuiz();
+        }
+    </script>
+</body>
+
+</html>
